@@ -106,6 +106,7 @@ Datenordner zeigen nur Unterordner und README/INDEX/MANIFEST. Weitere Ordner so 
 │   ├── 01_Projektdokumentation/
 │   │   ├── 01_Initialisierung/
 │   │   ├── 02_Planung/
+│   │   │   └── 2026-12-14_Mitteilung_an_Codex.md
 │   │   ├── 03_Controlling/
 │   │   ├── 04_Abschluss/
 │   │   └── README.md
@@ -116,6 +117,9 @@ Datenordner zeigen nur Unterordner und README/INDEX/MANIFEST. Weitere Ordner so 
 │   │   └── README.md
 │   ├── 03_Technische_Systemdokumentation/
 │   │   ├── 01_Architektur_Design/
+│   │   │   ├── ai_tail_air_director_status.md
+│   │   │   ├── ai_tail_air_director_umsetzungsbericht.md
+│   │   │   └── bericht_ai_tail_air_director.md
 │   │   ├── 02_Datenbank/
 │   │   ├── 03_API_Schnittstellen/
 │   │   ├── 04_Deployment_Betrieb/

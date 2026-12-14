@@ -1,0 +1,52 @@
+# Projektspezifisch (vor agent_stack vorhanden)
+.pytest_cache/
+.env.local
+.vs/
+
+# Python & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Zugangsdaten und lokale Umgebungsvariablen (v10.2): nie committen.
+# Nur .env.example (Variablennamen ohne Werte) ist versioniert.
+.env
+.env.*
+!.env.example
+
+# Sensible & gesperrte Verzeichnisse
+.forbidden/
+.private/
+.not_necessary/
+
+# Agenten-Rohmetriken (optional, falls nicht im Git gewollt)
+# metrics/messungen.jsonl
+
+# Laufzeitzustand und Fehlerlog des Mess-Hooks
+metrics/.hookstate/
+metrics/hook_fehler.log
+
+# Persoenliche Agent-Einstellungen (nicht teilen)
+.claude/settings.local.json
+
+# Laufzeitdaten: vollstaendig ausgeschlossen, ausser der eigenen README (siehe data/runtime/README.md)
+data/runtime/**
+!data/runtime/README.md
+
+# Von aussen gelieferte Eingangsdaten: Inhalt ausgeschlossen, Herkunft bleibt in README/MANIFEST versioniert
+data/external/**
+!data/external/README.md
+!data/external/MANIFEST.md
+
+# Fremdes Lesematerial (Ebooks, Datenblaetter, Papers): gross und oft urheberrechtlich geschuetzt
+# -> Inhalt ausgeschlossen, README/INDEX versioniert. Einzelne Dateien bei Bedarf per "!pfad" freigeben.
+docs/05_Referenzmaterial_Extern/**
+!docs/05_Referenzmaterial_Extern/README.md
+!docs/05_Referenzmaterial_Extern/INDEX.md
+
+# Lokale Modellgewichte: gross, per Setup-Skript/README nachladbar statt im Repo
+models/**
+!models/README.md

@@ -1,0 +1,8 @@
+{
+  "kuerzel": "CBOT",
+  "projekt": "core_boot",
+  "nutzer": "bernd",
+  "agent": "Codex",
+  "batch_titel": {},
+  "_hinweis": "Gelesen von scripts/hook_messung.py und scripts/metrics_protokoll_generieren.py. kuerzel, projekt, nutzer und agent sind Pflicht; 'nutzer' darf kein Platzhalter sein (Messmethodik_v2.md Abschnitt 6) - solange ein Feld leer ist, schreibt der Hook nichts und vermerkt das in metrics/hook_fehler.log. batch_titel optional: {\"<lauf_id>\": {\"1\": \"Titel\"}}."
+}

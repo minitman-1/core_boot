@@ -1,0 +1,14 @@
+[project]
+name = "core_boot"
+version = "0.1.0"
+description = "AI Tail Air Director: Kamera- und Sicherheitsinfrastruktur fuer die Kleidungsanalyse"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+# Nur tests/ sammeln: scripts/test_*.py sind Stack-Selbsttests, die beim Import mit sys.exit enden
+testpaths = ["tests"]

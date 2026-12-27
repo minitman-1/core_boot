@@ -13,3 +13,4 @@ Dieses Verzeichnis erklaert das **Wie**. Es ist die Wissensbasis fuer Entwickler
 * **`03_API_Schnittstellen/`**: REST-Endpunkte, Signaturen, Kontrollfluesse.
 * **`04_Deployment_Betrieb/`**: Installationsanleitungen, Docker-Compose, Backup-Strategien.
 * **`05_Testdokumentation/`**: Testplaene, automatisierte Testprotokolle, Coverage-Berichte.
+* **`06_Sicherheit/`**: `Sicherheitsbefunde.md` mit Befunden und Tipps der Stufen 1 bis 5 (Regeln: `AGENTS.md` Abschnitt 6).

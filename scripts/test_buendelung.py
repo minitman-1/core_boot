@@ -1,7 +1,8 @@
 """Funktionstest der Buendelung im Protokollgenerator.
 
 Baut eine synthetische JSONL mit Hook-Eintraegen, laesst den Generator darauf
-laufen und prueft die Policy aus Messmethodik_v2.md Abschnitt 8.
+laufen und prueft die Policy aus Messmethodik_v2.md Abschnitt 8. Dazu Laeufe ohne
+Messeintraege: fehlende Werte sind keine Nullwerte, Anmerkungen gehen nicht verloren.
 """
 
 # Eigenstaendiges Testskript, kein pytest-Modul: Es laeuft beim Import und endet mit sys.exit.
@@ -188,6 +189,67 @@ offen = open(bericht, encoding="utf-8").read()
 pruef("ohne lauf_ende, mit Zustand: 'Lauf noch offen', keine Abbruch-Warnung",
       "Lauf noch offen" in offen and "sitzung.json" in offen and "ohne Abschluss" not in offen
       and "fremd.json" not in offen)
+
+# Laeufe ohne (gueltige) Messeintraege und Zuordnung der Anmerkungen
+shutil.rmtree(os.path.join(TESTMETRICS, ".hookstate"))
+
+
+def anm(notiz, bezug="Auftrag", art="sonstiges", **extra):
+    return {"typ": "anmerkung", "lauf_id": LAUF, "ts": ts(1), "art": art,
+            "bezug": bezug, "text": notiz, **extra}
+
+
+def erzeuge(*inhalt, zusammenfassung=None):
+    ende = {"typ": "lauf_ende", "lauf_id": LAUF, "ts_end": ts(60)}
+    if zusammenfassung is not None:
+        ende["zusammenfassung"] = zusammenfassung
+    roh_text = "".join(json.dumps(e, ensure_ascii=False) + "\n"
+                       for e in [eintraege[0], *inhalt, ende])
+    with open(jsonl, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(roh_text)
+    gen.main()
+    with open(jsonl, encoding="utf-8", newline="") as fh:
+        assert fh.read() == roh_text, "Generator hat die Rohdaten veraendert"
+    with open(bericht, encoding="utf-8") as fh:
+        return fh.read()
+
+
+def ohne_messung(t):
+    return ("Keine auswertbaren Messeintraege" in t and "Dauern sind gemessen" not in t
+            and "**~0**" not in t and "| **gesamt** | **0** | **nicht erfasst** |" in t)
+
+
+leer = erzeuge(anm("NOTIZ_A"), anm("NOTIZ_B", "tool / Batch 7", "effizienzhinweis"),
+               anm("NOTIZ_C", art="unbekannte_art", begruendung="GRUND_C"))
+pruef("ohne Messeintraege: Zeit und Tokens 'nicht erfasst' statt 0", ohne_messung(leer))
+pruef("ohne Messeintraege: jede Anmerkung genau einmal, auch unbekannte Art",
+      all(leer.count(w) == 1 for w in ("NOTIZ_A", "NOTIZ_B", "NOTIZ_C", "GRUND_C")))
+pruef("ohne Messeintraege: kein erfundener Batch", "## Batch" not in leer)
+
+null = erzeuge(mess("tool", "Nullmessung", 0))
+pruef("echte Nullmessung bleibt ein Messwert",
+      "Dauern sind gemessen" in null and "| **gesamt** | **1** | **0** |" in null)
+
+zehn = erzeuge(mess("tool", "Eins", 1), mess("tool", "Zehn", 1, batch=10),
+               anm("NOTIZ_ZEHN", "tool / Batch 10"), anm("NOTIZ_EINS", batch=1),
+               anm("NOTIZ_FREMD", "Batch 5"))
+abschnitt_eins = zehn.split("## Batch 1\n")[1].split("## Batch 10\n")[0]
+pruef("Anmerkung zu Batch 10 steht nicht auch bei Batch 1",
+      zehn.count("NOTIZ_ZEHN") == 1 and "NOTIZ_ZEHN" not in abschnitt_eins
+      and "NOTIZ_EINS" in abschnitt_eins)
+pruef("Anmerkung zu nicht vorhandenem Batch geht nicht verloren",
+      zehn.count("NOTIZ_FREMD") == 1)
+
+verworfen = erzeuge(mess("tool", "Verworfen", 2), anm("NOTIZ_V", "Batch 1"),
+                    {"typ": "korrektur", "lauf_id": LAUF, "ts": ts(5), "grund": "Test",
+                     "betrifft": {"lauf_id": LAUF, "umfang": "nur batch 1"},
+                     "ersetzt_durch": None})
+pruef("alle Batches verworfen: keine Nullsumme, Anmerkung bleibt",
+      ohne_messung(verworfen) and "NOTIZ_V" in verworfen)
+
+freitext = erzeuge(zusammenfassung="Teil A | Teil B\nZeile 2")
+pruef("zusammenfassung als Freitext bricht nicht ab und bleibt eine Tabellenzeile",
+      "| Zusammenfassung | Teil A \\| Teil B Zeile 2 | aus `lauf_ende` |" in freitext)
 
 print("=== Pruefungen ===")
 for name, ok in pruefungen:

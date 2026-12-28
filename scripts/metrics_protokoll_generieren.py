@@ -15,6 +15,7 @@ optional in metrics/metrik_config.json unter "batch_titel":
 """
 import json
 import os
+import re
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime
@@ -253,6 +254,15 @@ def zeitzone_text(ts):
 def genauigkeit(mess):
     """Hinweise zur Genauigkeit, abgeleitet aus den Daten selbst
     (Messmethodik_v2.md Abschnitt 12: Abweichungen benennen, nicht weglassen)."""
+    if not mess:
+        return [
+            "**Keine auswertbaren Messeintraege vorhanden.** Einzelzeiten sind nicht "
+            "erfasst; eine gemessene Dauer von null ist damit nicht nachgewiesen.",
+            "**Kategorie `denken` ist nicht erfasst.** Denkzeiten werden nicht aus "
+            "Anmerkungen oder der Laufzeitspanne rekonstruiert.",
+            "**Tokenaufwand nicht erfasst.** Ohne Messeintraege wird keine "
+            "Token-Schaetzung abgeleitet; fehlende Werte sind keine Nullwerte.",
+        ]
     punkte = []
     quellen = Counter(e.get("dauer_quelle", "unbekannt") for e in mess)
     nicht_gemessen = {q: n for q, n in quellen.items() if q != "gemessen"}
@@ -281,6 +291,14 @@ def genauigkeit(mess):
                   "Konsumierte Werkzeugausgabe und Reasoning-Tokens sind nicht erfasst - die "
                   "tatsaechliche Gesamtzahl liegt deutlich hoeher.")
     return punkte
+
+
+def anmerkung_batch(anmerkung):
+    """Explizites Batch-Feld oder exakte Batch-Nummer im Bezug; sonst ungebunden."""
+    if "batch" in anmerkung:
+        return anmerkung["batch"]
+    treffer = re.search(r"\bBatch\s+(\d+)\b", anmerkung.get("bezug") or "", re.I)
+    return int(treffer.group(1)) if treffer else None
 
 
 def offener_zustand(lauf_id):
@@ -369,7 +387,22 @@ def main():
         bis = f"(kein lauf_ende; letzter Eintrag {letzter})"
 
     L = []
-    W = L.append
+    def W(zeile):
+        # Explizite Markdown-Umbrueche statt Git-beanstandeter Endleerzeichen.
+        L.append(zeile.rstrip() + "<br>" if zeile.endswith("  ") else zeile)
+
+    def schreibe_anmerkungen(liste):
+        # Bekannte Arten in fester Reihenfolge; unbekannte zuletzt statt gar nicht.
+        reihenfolge = list(ART_TITEL)
+        for a in sorted(liste, key=lambda x: reihenfolge.index(x["art"])
+                        if x.get("art") in ART_TITEL else len(reihenfolge)):
+            titel = ART_TITEL.get(a.get("art")) or f"Anmerkung, Art {a.get('art', 'fehlt')}"
+            W(f"**{titel}** ({a.get('bezug') or 'ohne Bezug'}): {a.get('text', '')}")
+            if a.get("begruendung"):
+                W("")
+                W(f"> *Begruendung:* {a['begruendung']}")
+            W("")
+
     W(f"# {start['projekt']} - Verarbeitungsprotokoll")
     W("")
     W(f"**Lauf:** `{lauf_id}` — **Nutzer:** {start['nutzer']} — **Agent:** {start['agent']}  ")
@@ -381,6 +414,9 @@ def main():
     _herkunft = herkunft_zeile(mess)
     if _herkunft:
         W(f"**Herkunft der Zeitangaben:** {_herkunft}")
+    else:
+        W("**Messdaten:** Keine auswertbaren Messeintraege; Zeit- und Tokenaufwand "
+          "sind nicht erfasst.")
     W("")
     if zustand:
         W(f"> **Hinweis:** Lauf noch offen - der Hook fuehrt die Sitzung noch "
@@ -418,6 +454,7 @@ def main():
     W("")
 
     batches = sorted({e.get("batch", 0) for e in mess})
+    gezeigte_anmerkungen = set()
     for b in batches:
         bm = [e for e in mess if e.get("batch", 0) == b]
         titel = batch_titel(lauf_id, b)
@@ -450,15 +487,10 @@ def main():
 
         # Anmerkungen ohne Batch-Bezug stehen beim letzten Batch.
         ba = [a for a in anmerkungen
-              if f"Batch {b}" in a.get("bezug", "")
-              or (b == batches[-1] and "Batch" not in a.get("bezug", ""))]
-        for art in ("effizienzhinweis", "kategorie_erweiterung", "sonstiges"):
-            for a in [x for x in ba if x["art"] == art]:
-                W(f"**{ART_TITEL[art]}** ({a['bezug']}): {a['text']}")
-                if a.get("begruendung"):
-                    W("")
-                    W(f"> *Begruendung:* {a['begruendung']}")
-                W("")
+              if anmerkung_batch(a) == b
+              or (b == batches[-1] and anmerkung_batch(a) is None)]
+        schreibe_anmerkungen(ba)
+        gezeigte_anmerkungen.update(id(a) for a in ba)
 
         W(f"### Zwischensumme Batch {b}")
         W("")
@@ -490,6 +522,17 @@ def main():
         W("---")
         W("")
 
+    # Auch reine Anmerkungslaeufe und Hinweise auf nicht vorhandene/verworfene
+    # Mess-Batches behalten ihre Inhalte, ohne dafuer Messdaten zu erfinden.
+    rest = [a for a in anmerkungen if id(a) not in gezeigte_anmerkungen]
+    if rest:
+        W("## Anmerkungen")
+        W("")
+        W("Diese Hinweise haben keinen zugeordneten auswertbaren Mess-Batch. "
+          "Daraus werden keine Zeit- oder Tokenwerte abgeleitet.")
+        W("")
+        schreibe_anmerkungen(rest)
+
     # ---------------------------------------------------- Gesamtsumme / Ist-Zustand
     W("## Gesamtsumme")
     W("")
@@ -501,29 +544,36 @@ def main():
         k[0] += 1
         k[1] += e["dauer_s"]
         k[2] += tokens_erzeugt(e)
-    W("| Kategorie | Aktionen | Zeit (s) | Zeit (min) | Tokens erzeugt (geschaetzt) |")
-    W("|---|---:|---:|---:|---:|")
-    for kat in sorted(nach_kat):
-        n, s, tk = nach_kat[kat]
-        W(f"| {kat} | {n} | {s:.0f} | {s/60:.1f} | ~{tk:,} |".replace(",", "."))
-    if "denken" not in nach_kat:
-        W("| denken | 0 | - | - | nicht erfasst |")
-    gn = sum(v[0] for v in nach_kat.values())
-    gs = sum(v[1] for v in nach_kat.values())
-    gt = sum(v[2] for v in nach_kat.values())
-    W(f"| **gesamt** | **{gn}** | **{gs:.0f}** | **{gs/60:.1f}** | **~{gt:,}** |"
-      .replace(",", "."))
+    if mess:
+        W("| Kategorie | Aktionen | Zeit (s) | Zeit (min) | Tokens erzeugt (geschaetzt) |")
+        W("|---|---:|---:|---:|---:|")
+        for kat in sorted(nach_kat):
+            n, s, tk = nach_kat[kat]
+            W(f"| {kat} | {n} | {s:.0f} | {s/60:.1f} | ~{tk:,} |".replace(",", "."))
+        if "denken" not in nach_kat:
+            W("| denken | 0 | - | - | nicht erfasst |")
+        gn = sum(v[0] for v in nach_kat.values())
+        gs = sum(v[1] for v in nach_kat.values())
+        gt = sum(v[2] for v in nach_kat.values())
+        W(f"| **gesamt** | **{gn}** | **{gs:.0f}** | **{gs/60:.1f}** | **~{gt:,}** |"
+          .replace(",", "."))
+    else:
+        W("Keine auswertbaren Messeintraege vorhanden. Die Zahl 0 bezeichnet hier "
+          "nur die Anzahl der Messeintraege, nicht eine gemessene Arbeitsdauer.")
+        W("")
+        W("| Kategorie | Messeintraege | Zeit (s) | Zeit (min) | Tokenaufwand |")
+        W("|---|---:|---|---|---|")
+        W("| **gesamt** | **0** | **nicht erfasst** | **nicht erfasst** | **nicht erfasst** |")
     W("")
     if ende:
         W(f"Wanduhrzeit vom Laufbeginn bis Laufende: "
           f"{(datetime.fromisoformat(ende['ts_end']) - ts).total_seconds()/60:.0f} min "
-          f"(enthaelt Pausen zwischen den Nutzer-Turns und ist deshalb groesser als die "
-          f"Summe der Eintraege).")
+          f"(Zeitspanne aus lauf_start/lauf_ende; kann Pausen enthalten und ist "
+          f"kein Ersatz fuer fehlende Einzelmessungen).")
     else:
-        letzte = max(e["ts_end"] for e in mess) if mess else None
-        if letzte:
-            W(f"Lauf noch offen - Wanduhrzeit bis zum letzten Eintrag: "
-              f"{(datetime.fromisoformat(letzte) - ts).total_seconds()/60:.0f} min.")
+        W(f"Zeitspanne vom Laufbeginn bis zum letzten Eintrag: "
+          f"{(datetime.fromisoformat(letzter) - ts).total_seconds()/60:.0f} min "
+          f"(kein abgeschlossenes Laufzeitmass und keine Einzelmessung).")
     W("")
 
     W("### Objektkennzahlen (frisch aus dem Dateisystem gezaehlt)")
@@ -546,7 +596,11 @@ def main():
     W(f"| Verzeichnisse | {verzeichnisse:,} | jetzt gezaehlt |".replace(",", "."))
     W(f"| Gesamtbelegung | {fmt_bytes(gesamt_bytes)} | jetzt gezaehlt |")
     if ende:
-        for k, v in (ende.get("zusammenfassung") or {}).items():
+        # Das Schema erlaubt Freitext ebenso wie Kennzahlen (Schluessel: Wert).
+        zusammenfassung = ende.get("zusammenfassung") or {}
+        if not isinstance(zusammenfassung, dict):
+            zusammenfassung = {"Zusammenfassung": zusammenfassung}
+        for k, v in zusammenfassung.items():
             if k in ("messeintraege", "zeit_gesamt_s"):
                 continue            # stehen schon in der Zeittabelle
             if k.endswith("_bytes"):
@@ -556,7 +610,7 @@ def main():
             elif isinstance(v, int):
                 txt = f"{v:,}".replace(",", ".")
             else:
-                txt = str(v)
+                txt = " ".join(str(v).split()).replace("|", "\\|")
             label = k.replace("_", " ")
             if "verlust" in k or "geloescht" in k:
                 W(f"| **{label}** | **{txt}** | aus `lauf_ende` |")

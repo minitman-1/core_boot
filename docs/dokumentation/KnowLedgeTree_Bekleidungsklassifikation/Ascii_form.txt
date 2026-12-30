@@ -1,0 +1,46 @@
+Klassifikation von Bekleidung
+├── Grundlagen
+│   ├── Bekleidungsbegriff
+│   ├── Klassifikationsachsen
+│   └── Bekleidungssystem
+├── Bekleidungsarten
+│   ├── Oberteile
+│   ├── Unterteile
+│   ├── Einteiler
+│   ├── Wäsche
+│   └── Außenbekleidung
+├── Funktion
+│   ├── Schutz
+│   ├── Klima- und Tragekomfort
+│   ├── soziale / ästhetische Funktion
+│   └── Berufs-, Sport-, Sonderfunktion
+├── Konstruktion
+│   ├── Silhouette und Schnitt
+│   ├── Bauteile
+│   ├── Öffnungs- und Verschlusssysteme
+│   └── Futter, Einlagen, Verstärkungen
+├── Material
+│   ├── Faserstoffe
+│   ├── Flächengebilde
+│   ├── Ausrüstung
+│   └── Materialverbunde
+├── Größen- und Passformlogik
+│   ├── Anthropometrie
+│   ├── Größensysteme
+│   ├── Gradierung
+│   └── Fit- und Weitenkonzepte
+├── Verarbeitung
+│   ├── Nähgut und Nähgutlegung
+│   ├── Nähstich -> Nähstichtyp -> Nähnaht
+│   ├── Kanten- und Saumtechnik
+│   └── Qualitätsmerkmale der Konfektion
+├── Einsatz
+│   ├── Alltag / Business / Anlass
+│   ├── Sport / Outdoor / Workwear
+│   ├── Schutz- und Funktionsbekleidung
+│   └── Saison / Klima / Zielgruppe
+└── Expertenebene
+    ├── Taxonomie und Warengruppenlogik
+    ├── Normen und Prüfgrößen
+    ├── Qualitätsbewertung
+    └── Produktdaten- und Marktklassifikation

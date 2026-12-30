@@ -36,7 +36,7 @@ Pflege (verbindlich, `AGENTS.md` Abschnitt 1): Wer einen Ordner oder eine Datei 
 
 Datenordner zeigen nur Unterordner und README/INDEX/MANIFEST. Weitere Ordner so zusammenfassen: eine eigene Zeile `<!-- baum:zusammenfassen: pfad/a, pfad/b -->` am Zeilenanfang über dem Baum einfügen (Pfade relativ zum Projekt, durch Komma getrennt).
 
-<!-- baum:zusammenfassen: docs/specs, docs/pitch, docs/dokumentation, .vs -->
+<!-- baum:zusammenfassen: docs/dokumentation, .vs -->
 <!-- baum:start -->
 ```text
 ./
@@ -46,6 +46,7 @@ Datenordner zeigen nur Unterordner und README/INDEX/MANIFEST. Weitere Ordner so 
 ├── .meta/
 │   └── GOVERNANCE_NOTES.md
 ├── .not_necessary/  [nur Ordner und README/INDEX/MANIFEST]
+│   └── docs_pitch_duplicate/
 ├── .private/  [vertraulich, Inhalt nicht aufgelistet]
 ├── .vs/  [nur Ordner und README/INDEX/MANIFEST]
 │   ├── core_boot/
@@ -106,12 +107,18 @@ Datenordner zeigen nur Unterordner und README/INDEX/MANIFEST. Weitere Ordner so 
 │   ├── 01_Projektdokumentation/
 │   │   ├── 01_Initialisierung/
 │   │   ├── 02_Planung/
-│   │   │   └── 2026-12-14_Mitteilung_an_Codex.md
+│   │   │   ├── 2026-12-14_Mitteilung_an_Codex.md
+│   │   │   ├── 2026-12-27_Mitteilung_Nachruestung_v10_4_Sicherheitsbefunde.md
+│   │   │   ├── 2026-12-28_Mitteilung_Git_Wiederherstellung.md
+│   │   │   └── 2026-12-28_Mitteilung_Nachruestung_v10_5_Metrikgenerator.md
 │   │   ├── 03_Controlling/
+│   │   │   ├── 2026-12-15_Codex_CBOT_Sitzungsbericht_p6_su1_r01.md
+│   │   │   └── Projektbericht_2026-12-15.md
 │   │   ├── 04_Abschluss/
 │   │   └── README.md
 │   ├── 02_Anforderungsdokumentation/
 │   │   ├── 01_Lastenheft_Pflichtenheft/
+│   │   │   └── Funktions_und_Sicherheitsanforderungen.md
 │   │   ├── 02_Fachkonzept_Features/
 │   │   ├── 03_UI_UX_Designs/
 │   │   └── README.md
@@ -119,20 +126,76 @@ Datenordner zeigen nur Unterordner und README/INDEX/MANIFEST. Weitere Ordner so 
 │   │   ├── 01_Architektur_Design/
 │   │   │   ├── ai_tail_air_director_status.md
 │   │   │   ├── ai_tail_air_director_umsetzungsbericht.md
-│   │   │   └── bericht_ai_tail_air_director.md
+│   │   │   ├── ai_tail_air_director_umsetzungsbericht_final.md
+│   │   │   ├── Aktuelle Core-Booth Implementierungs  Dokumentation.docx
+│   │   │   ├── Aktuelle Core-Booth Implementierungs  Dokumentation.pdf
+│   │   │   ├── bericht_ai_tail_air_director.docx
+│   │   │   ├── bericht_ai_tail_air_director.md
+│   │   │   ├── Core_Booth_Architektonische_Cross_Reference_Analyse.md
+│   │   │   ├── Deep Research zur programmatischen Steuerung und Video-Integration der OBSBOT Tail Air mit Python.docx
+│   │   │   ├── Deep Research zur programmatischen Steuerung und Video-Integration der OBSBOT Tail Air mit Python.md
+│   │   │   ├── Deep Research zur programmatischen Steuerung und Video-Integration der OBSBOT Tail Air mit Python.pdf
+│   │   │   ├── Deep Research zur programmatischen Steuerung.md
+│   │   │   ├── Fachbericht_OBSBOT_Tail_Air_Python_Steuerung_Videointegration.docx
+│   │   │   ├── Fachbericht_OBSBOT_Tail_Air_Python_Steuerung_Videointegration.pdf
+│   │   │   ├── gesamtzusammenfassung_und_systemanalyse.md
+│   │   │   ├── LLM-Implementation-Briefing v0.1.docx
+│   │   │   ├── LLM-Implementation-Briefing v0.1.md
+│   │   │   ├── LLM-Implementation-Briefing v0.1.pdf
+│   │   │   ├── obsbot_tail_air_ansteuerung_referenz.md
+│   │   │   └── Systemarchitektur.md
 │   │   ├── 02_Datenbank/
 │   │   ├── 03_API_Schnittstellen/
+│   │   │   └── API_Referenz.md
 │   │   ├── 04_Deployment_Betrieb/
+│   │   │   └── Betrieb_und_Konfiguration.md
 │   │   ├── 05_Testdokumentation/
+│   │   │   └── Teststrategie.md
+│   │   ├── 06_Sicherheit/
+│   │   │   └── Sicherheitsbefunde.md
 │   │   └── README.md
 │   ├── 04_Benutzerdokumentation/
 │   │   ├── 01_Handbuecher/
+│   │   │   └── Bedienhandbuch_AI_Tail_Air_Director.md
 │   │   ├── 02_Support_Troubleshooting/
+│   │   │   └── Support_und_Fehlerbehebung.md
 │   │   ├── 03_Release_Notes/
 │   │   └── README.md
 │   ├── 05_Referenzmaterial_Extern/  [nur Ordner und README/INDEX/MANIFEST]
 │   │   ├── buecher/
 │   │   ├── datenblaetter/
+│   │   │   ├── obsbot_center_sdk_libdev_v2_1_0_8/
+│   │   │   │   ├── __MACOSX/
+│   │   │   │   │   └── libdev_v2.1.0_8/
+│   │   │   │   │       ├── include/
+│   │   │   │   │       │   ├── dev/
+│   │   │   │   │       │   └── util/
+│   │   │   │   │       ├── linux/
+│   │   │   │   │       │   ├── arm64-release/
+│   │   │   │   │       │   └── x86_64-release/
+│   │   │   │   │       ├── macos/
+│   │   │   │   │       │   ├── arm64-release/
+│   │   │   │   │       │   └── x86_64-release/
+│   │   │   │   │       ├── OBSBOT_Sample/
+│   │   │   │   │       └── windows/
+│   │   │   │   │           ├── win64-debug/
+│   │   │   │   │           └── win64-release/
+│   │   │   │   └── libdev_v2.1.0_8/
+│   │   │   │       ├── include/
+│   │   │   │       │   ├── dev/
+│   │   │   │       │   └── util/
+│   │   │   │       ├── linux/
+│   │   │   │       │   ├── arm64-release/
+│   │   │   │       │   └── x86_64-release/
+│   │   │   │       ├── macos/
+│   │   │   │       │   ├── arm64-release/
+│   │   │   │       │   └── x86_64-release/
+│   │   │   │       ├── OBSBOT_Sample/
+│   │   │   │       └── windows/
+│   │   │   │           ├── win64-debug/
+│   │   │   │           └── win64-release/
+│   │   │   └── obsbot_tail_air_sdk/
+│   │   │       └── extracted/
 │   │   ├── papers_normen/
 │   │   ├── INDEX.md
 │   │   └── README.md
@@ -148,42 +211,9 @@ Datenordner zeigen nur Unterordner und README/INDEX/MANIFEST. Weitere Ordner so 
 │   │   ├── implmentierung_Kommunikationsschicht_Hardware/
 │   │   ├── KnowLedgeTree_Bekleidungsklassifikation/
 │   │   └── recherche/
-│   ├── pitch/  [nur Ordner und README/INDEX/MANIFEST]
-│   ├── specs/  [nur Ordner und README/INDEX/MANIFEST]
+│   ├── specs/
 │   │   ├── SDK fuer OBSBOT Center/
-│   │   │   └── libdev_v2_1_0_8/
-│   │   │       ├── __MACOSX/
-│   │   │       │   └── libdev_v2.1.0_8/
-│   │   │       │       ├── include/
-│   │   │       │       │   ├── dev/
-│   │   │       │       │   └── util/
-│   │   │       │       ├── linux/
-│   │   │       │       │   ├── arm64-release/
-│   │   │       │       │   └── x86_64-release/
-│   │   │       │       ├── macos/
-│   │   │       │       │   ├── arm64-release/
-│   │   │       │       │   └── x86_64-release/
-│   │   │       │       ├── OBSBOT_Sample/
-│   │   │       │       └── windows/
-│   │   │       │           ├── win64-debug/
-│   │   │       │           └── win64-release/
-│   │   │       └── libdev_v2.1.0_8/
-│   │   │           ├── include/
-│   │   │           │   ├── dev/
-│   │   │           │   └── util/
-│   │   │           ├── linux/
-│   │   │           │   ├── arm64-release/
-│   │   │           │   └── x86_64-release/
-│   │   │           ├── macos/
-│   │   │           │   ├── arm64-release/
-│   │   │           │   └── x86_64-release/
-│   │   │           ├── OBSBOT_Sample/
-│   │   │           └── windows/
-│   │   │               ├── win64-debug/
-│   │   │               └── win64-release/
 │   │   └── Tail Air SDK File/
-│   │       └── Tail Air SDK File/
-│   │           └── extracted/
 │   └── README.md
 ├── engine/
 │   ├── __init__.py

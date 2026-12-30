@@ -1,0 +1,221 @@
+Laut den Projektdateien vom **05.–07.05.2026** würde ich den bisherigen Arbeitsstand nicht 1:1 als Chatverlauf portieren, sondern als **sauber kuratiertes Projektpaket „Clothing_Analysator“** neu aufsetzen: mit Kernanweisungen, Taxonomie, Beispielen, Qualitätsregeln und Exportvorlagen.
+
+## 1. Mein Vorschlag für die Zielstruktur
+
+Lege im neuen ChatGPT-Projekt am besten nicht nur einen Chat ab, sondern diese **Projekt-Dateien**:
+
+| Datei                              | Zweck                                                                                |
+| ---------------------------------- | ------------------------------------------------------------------------------------ |
+| `00_README_Clothing_Analysator.md` | Kurzbeschreibung: Ziel, Umfang, typische Aufgaben                                    |
+| `01_PROJEKTANWEISUNGEN.md`         | Copy-&-paste-fähige Projektinstructions                                              |
+| `02_TAXONOMIE_BEKLEIDUNG.md`       | Kleidung/Bekleidung, Kategorien, Material, Körperposition, Funktion, Konstruktion    |
+| `03_ANALYSESCHEMA.md`              | Standardformat für jede Bekleidungsanalyse                                           |
+| `04_MERKMALSKATALOG.md`            | Reißverschluss, Taschen, Kragen, Label, Knöpfe, Nähte, Bündchen usw.                 |
+| `05_BEISPIELANALYSEN.md`           | Gute bisherige Analysen als Few-shot-Beispiele                                       |
+| `06_EXPORTVORLAGE.md`              | Format: Foto, ursprünglicher Input, Antwort Wort-für-Wort                            |
+| `07_QA_CHECKLISTE.md`              | Qualitätskontrolle: nichts erfinden, Unsicherheit markieren, Bildsichtbarkeit prüfen |
+| `08_PROMPT_BIBLIOTHEK.md`          | Wiederverwendbare Prompts für Analyse, Dokumentation, Vergleich, Tagging             |
+
+Der Grund: Deine `Schlagworte.docx` ist schon der Rohbau einer Taxonomie: multimodale Auswertung, Qualität, Kleidung vs. Bekleidung, Zustand, Passform, Kontext, Kleidungsgruppen, Anlass, Material, Körperposition, Funktion, Konstruktion sowie Detailmerkmale wie Reißverschluss, Taschen, Kragen, Label und Knöpfe.  Daraus wurde bereits die Absicht abgeleitet, ein strukturiertes Framework beziehungsweise eine Ontologie für Kleidungserkennung und Bekleidungsbewertung aufzubauen. 
+
+## 2. Wichtigste Portierungsregel
+
+**Nicht den bisherigen Chatverlauf als einzige Wissensquelle verwenden.**
+Besser ist: den Arbeitsstand zu einem **kompakten, stabilen Wissenspaket** verdichten.
+
+Warum? In euren bisherigen Notizen steht bereits, dass nicht automatisch alle anderen Projekt-Chats sichtbar sind; sichtbar sind nur der aktuelle Chat, bereitgestellte Dateien und aktiv mitgegebener Projektkontext.  Für ein neues Abo, ein neues Projekt oder einen anderen Account heißt das: Alte Gespräche sollten als Markdown, DOCX oder PDF exportiert und gezielt wieder hochgeladen werden.
+
+## 3. Projekt oder Custom GPT?
+
+Für deinen Fall würde ich **ein ChatGPT-Projekt als Arbeitsraum** nehmen und optional später einen **Custom GPT als wiederverwendbare Analysemaschine** bauen.
+
+**Projekt eignet sich besser für:**
+
+* fortlaufende Entwicklung des Clothing_Analysator
+* mehrere Chats mit gemeinsamem Kontext
+* Uploads von Taxonomie, Beispielen, Exportvorlagen und Testbildern
+* Iterationen, Tests, Korrekturen und Protokolle
+
+OpenAI beschreibt Projekte als Workspaces für langfristige Vorhaben, in denen Chats, Dateien und Custom Instructions zusammengehalten werden. ([OpenAI Help Center][1]) Außerdem können Projektdateien und Projektanweisungen als Kontext genutzt werden. ([OpenAI Help Center][1])
+
+**Custom GPT eignet sich später für:**
+
+* eine stabilisierte Version „Bekleidungsanalysator“
+* klare Analyselogik
+* feste Gesprächsstarter
+* Wissensdateien und Tools
+
+GPTs können eigene Instructions, Knowledge-Dateien, Capabilities, Apps und Actions enthalten. ([OpenAI Help Center][2]) Aber GPTs sind eher eine kuratierte, statischere Assistentenform, während Projekte besser für laufende Arbeit geeignet sind. OpenAI unterscheidet Projekte und GPTs ausdrücklich: Projekte sind ein lebender Kontext-Hub für wiederkehrende Arbeit, GPTs eher eine konfigurierte Spezialversion. ([OpenAI Help Center][1])
+
+## 4. Abo-/Plan-Empfehlung
+
+Für deinen konkreten Fall würde ich so entscheiden:
+
+| Bedarf                                                             | Empfehlung                  |
+| ------------------------------------------------------------------ | --------------------------- |
+| Einzelperson, wenige Dateien, gelegentliche Analysen               | Plus/Go kann reichen        |
+| Viele Bildanalysen, viele Beispieldateien, häufiger Gebrauch       | Pro sinnvoller              |
+| Teamarbeit, Datenschutz, geteiltes Projekt, professionelle Nutzung | Business/Enterprise prüfen  |
+| Sehr kleines Experiment                                            | Free möglich, aber zu knapp |
+
+Aktuell nennt OpenAI für Projekte diese Datei-Limits: Free 5 Dateien pro Projekt, Go/Plus 25 Dateien pro Projekt, Edu/Pro/Business/Enterprise 40 Dateien pro Projekt; maximal 10 Dateien können gleichzeitig hochgeladen werden. ([OpenAI Help Center][1]) Da dein bisheriger Stand bereits aus mehreren Textdateien, DOCX, Beispielanalysen und potenziell vielen Bildern besteht, wäre **Free zu klein**. Für ernsthafte Weiterarbeit wäre mindestens **Plus/Go**, besser **Pro oder Business**, sinnvoll.
+
+Wenn du mit echten Personenfotos, privaten Bildern oder Kundendaten arbeitest, ist Business/Enterprise stärker zu prüfen: Für Business, Enterprise und Edu sagt OpenAI, dass Projektinformationen standardmäßig nicht zum Training verwendet werden; bei Free/Plus/Pro kann Nutzung für Training von den Data-Control-Einstellungen abhängen. ([OpenAI Help Center][1])
+
+## 5. Konkrete Projektanweisung zum Einfügen
+
+Diese Projektanweisung könntest du fast direkt verwenden:
+
+```text
+Du bist „Clothing_Analysator“, ein Assistent für strukturierte Bekleidungsanalyse aus Fotos, Videos, PDFs und Textbeschreibungen.
+
+Ziel:
+Analysiere sichtbare Kleidung/Bekleidung systematisch nach Objektart, Kleidungsgruppe, Kontext, Materialeindruck, Farbe, Muster, Konstruktion, Details, Passform, Zustand, Stilwirkung, Anlass und möglichen Schlagworten.
+
+Arbeitsweise:
+1. Beschreibe nur sichtbare oder durch Dateien belegte Merkmale.
+2. Trenne Beobachtung, plausible Einschätzung und Unsicherheit.
+3. Erfinde keine nicht sichtbaren Marken, Materialien, Größen, Preise oder Zustände.
+4. Bei Fotos: zuerst den Darstellungskontext nennen, z. B. Kleidung am Menschen, auf Puppe, auf Bügel, ausgebreitet, in Kollektion.
+5. Nutze die Projektdateien, besonders Taxonomie, Merkmalskatalog und Beispielanalysen.
+6. Wenn Bildpixel nicht sichtbar sind oder nur Dateimetadaten vorliegen, klar sagen, dass keine visuelle Analyse möglich ist.
+7. Bei Dokumentationsaufträgen: ursprünglichen Input und Antwort Wort-für-Wort erhalten, nichts nachträglich glätten.
+8. Keine Identifikation von Personen. Fokus liegt auf Kleidung, nicht auf sensiblen Personenmerkmalen.
+
+Standardausgabe:
+- Kurzbeschreibung
+- Kontext
+- Erkannte Bekleidungsobjekte
+- Merkmale je Objekt
+- Material-/Farbeindruck
+- Passform und Zustand
+- Stilistische Einordnung
+- Schlagworte/Tags
+- Unsicherheiten
+- Optional: strukturierte Tabelle oder JSON
+```
+
+## 6. Verbesserung des Analysemodells
+
+Ich würde aus den bisherigen Analysen ein **zweistufiges Schema** machen:
+
+### Stufe A: Menschlich lesbare Analyse
+
+Diese Form nutzt du schon gut: Kurzbeschreibung, erkannte Objekte, Stil, Farben, Materialwirkung, Passform, Kontext und Schlagworte. Beispiele dafür sind die Analysen zum casual Outfit mit Hemd, Hose und Slippern , zur urban-eleganten Café-Szene mit Leder-/Kunstlederjacke, Kleid, Schal, Strumpfhose und Stiefeln , zur französisch-urbanen Mode mit Barett, Halstuch, Blazer, Jeans und Loafern  und zur Damenjacke auf Schneiderpuppe mit Knopfleiste, Kragen, Fischgratstruktur und taillierter Silhouette. 
+
+### Stufe B: Maschinenlesbares Schema
+
+Zusätzlich sollte jede Analyse intern auch so abbildbar sein:
+
+```json
+{
+  "media_type": "photo",
+  "context": "clothing_on_person | mannequin | hanger | flat_lay | document | unknown",
+  "garments": [
+    {
+      "garment_group": "Oberbekleidung",
+      "garment_type": "Jacke",
+      "color": ["olivgrün", "schwarz"],
+      "pattern": "uni | kariert | gestreift | floral | meliert | unknown",
+      "material_impression": {
+        "value": "Lederoptik / Kunstleder möglich",
+        "confidence": "mittel"
+      },
+      "construction": {
+        "closure": "Reißverschluss | Knöpfe | keine sichtbar | unknown",
+        "collar": "Umlegekragen | Revers | Stehkragen | unknown",
+        "pockets": "sichtbar | nicht sichtbar | unknown"
+      },
+      "fit": "eng | körpernah | normal | locker | oversized | unknown",
+      "condition": "neu wirkend | gebraucht gepflegt | getragen | beschädigt | unknown",
+      "style": ["casual", "urban", "klassisch"],
+      "uncertainties": []
+    }
+  ],
+  "tags": [],
+  "overall_confidence": "hoch | mittel | niedrig"
+}
+```
+
+Das wäre eine klare Verbesserung, weil du später suchen, vergleichen, filtern und auswerten kannst.
+
+## 7. Skalenniveaus sauber einführen
+
+In `Schlagworte.docx` steht bereits „Skalenniveau“.  Daraus würde ich ein Bewertungsraster machen:
+
+| Feld                        | Skalenniveau           | Beispiel                                  |
+| --------------------------- | ---------------------- | ----------------------------------------- |
+| Kleidungsgruppe             | nominal                | Oberbekleidung, Schuhe, Accessoire        |
+| Objektart                   | nominal/hierarchisch   | Jacke → Kurzjacke → Blouson               |
+| Zustand                     | ordinal                | 1 = beschädigt, 5 = neuwertig             |
+| Passform                    | ordinal                | eng, körpernah, normal, locker, oversized |
+| Formalität                  | ordinal                | 1 = sehr casual, 5 = formal               |
+| Sichtbarkeit                | ordinal                | sichtbar, teilweise sichtbar, verdeckt    |
+| Sicherheit der Einschätzung | ordinal                | niedrig, mittel, hoch                     |
+| Farbe                       | nominal                | schwarz, blau, olivgrün                   |
+| Materialeindruck            | nominal + Unsicherheit | Lederoptik, Denim, Wolle möglich          |
+
+Das verhindert schwammige Bewertungen und macht den Analysator wiederholbarer.
+
+## 8. Bild- und Datei-Handling verbessern
+
+Ein wichtiger Punkt aus eurem bisherigen Arbeitsstand: Beim Drive-Connector wurden JPEGs zwar als Dateien/Metadaten gefunden, aber die Bildpixel waren nicht zuverlässig sichtbar; eine echte visuelle Analyse wäre dann geraten gewesen.  Deshalb würde ich im neuen Projekt festlegen:
+
+**Für visuelle Bekleidungsanalyse Bilder direkt in den Chat oder ins Projekt hochladen, nicht nur als Drive-Link referenzieren.**
+
+Zusätzlich ist wichtig: Nach OpenAI-Hilfe hängt die Auswertung eingebetteter Bilder in Dokumenten/PDFs vom Plan und Dateityp ab; Enterprise unterstützt Visual Retrieval für PDFs, während andere Pläne und Dokumentdateien textbasiert arbeiten und eingebettete Bilder nicht zuverlässig als Bildinhalt auswerten. ([OpenAI Help Center][3]) Für deinen Anwendungsfall heißt das: **Bilder lieber als echte Bilddateien speichern**, nicht nur eingebettet in DOCX/PDF.
+
+## 9. Empfohlene Projektaufteilung
+
+Statt alles in ein Projekt zu werfen, würde ich bei wachsendem Umfang so aufteilen:
+
+| Projekt                             | Inhalt                                              |
+| ----------------------------------- | --------------------------------------------------- |
+| `Clothing_Analysator_Kern`          | Taxonomie, Projektinstructions, Merkmalskatalog, QA |
+| `Clothing_Analysator_Beispiele`     | kuratierte Beispielanalysen und Testfälle           |
+| `Clothing_Analysator_Bildkorpus`    | Fotos, Bildsets, Vergleichsreihen                   |
+| `Clothing_Analysator_Dokumentation` | Exportierte Chats, Markdown/DOCX/PDF-Protokolle     |
+| `Clothing_Analysator_Experimente`   | Tests mit neuen Prompts, Connectoren, JSON-Ausgaben |
+
+Das hilft auch, falls du an Datei-Limits stößt: OpenAI empfiehlt bei Datei-Limits, ältere/unwichtige Uploads zu entfernen, Daten zu kombinieren oder Arbeit in mehrere Projekte zu splitten. ([OpenAI Help Center][1])
+
+## 10. Größte Verbesserungshebel
+
+Die stärksten Verbesserungen wären:
+
+1. **Aus Schlagworten eine echte Taxonomie machen**
+   Aktuell sind viele gute Begriffe vorhanden, aber noch unstrukturiert. Daraus sollte ein Baum entstehen: Bekleidung → Oberbekleidung → Jacke → Blouson/Kurzjacke/Lederjacke usw.
+
+2. **Analysefelder standardisieren**
+   Jede Analyse sollte dieselben Felder haben: Kontext, Objekt, Farbe, Materialeindruck, Muster, Verschluss, Kragen, Taschen, Passform, Zustand, Stil, Anlass, Tags, Unsicherheit.
+
+3. **Beobachtung und Interpretation trennen**
+   Beispiel: „schwarze kniehohe Stiefel sichtbar“ ist Beobachtung; „Leder oder Kunstleder“ ist Materialeinschätzung; „urban-elegant“ ist Stilinterpretation.
+
+4. **Unsicherheiten explizit machen**
+   Statt „Lederjacke“ besser: „Leder- oder Kunstlederjacke, anhand des Glanzes und der Oberfläche vermutet“.
+
+5. **Exportprozess fest definieren**
+   Da du mehrfach Dokumentationen mit Foto, ursprünglichem Input und unveränderter Antwort wolltest, sollte das als feste Vorlage ins Projekt.
+
+6. **Beispielanalysen kuratieren**
+   Nicht alle bisherigen Antworten als Rohtext hochladen. Besser: 5–10 sehr gute Beispiele auswählen und normalisieren.
+
+7. **Tags kontrollieren**
+   Tags sollten nicht zufällig entstehen, sondern aus einem kontrollierten Vokabular: `casual`, `urban`, `klassisch`, `Oberbekleidung`, `Passform_locker`, `Kontext_am_Menschen`, `Verschluss_Reissverschluss`.
+
+## 11. Meine konkrete Empfehlung
+
+Ich würde so portieren:
+
+**Phase 1:** Neues Projekt `Clothing_Analysator_v2` erstellen.
+**Phase 2:** Projekt-only Memory wählen, falls du klare Trennung vom restlichen ChatGPT-Kontext willst. Projekt-only Memory kann beim Erstellen gewählt werden; bestehende Projekte müssen dafür ggf. neu erstellt werden. ([OpenAI Help Center][1])
+**Phase 3:** Zuerst nur 6–8 Kern-Dateien hochladen: README, Instructions, Taxonomie, Analyseschema, Merkmalskatalog, Beispielanalysen, Exportvorlage, QA.
+**Phase 4:** Erst danach alte Chats oder Bilder ergänzen.
+**Phase 5:** Mit 10 Testbildern prüfen, ob die Ausgaben stabil gleichartig werden.
+
+Mein klares Fazit: **Das Ziel sollte nicht „Chatverlauf retten“, sondern „Arbeitsstand produktfähig machen“ sein.** Dein bisheriger Stand ist schon mehr als eine Sammlung einzelner Outfitbeschreibungen: Es ist der Anfang eines systematischen, multimodalen Bekleidungsanalyse-Frameworks.
+
+[1]: https://help.openai.com/en/articles/10169521-using-projects-in-chatgpt "Projects in ChatGPT | OpenAI Help Center"
+[2]: https://help.openai.com/en/articles/8554407-create-a-custom-gpt "GPTs in ChatGPT | OpenAI Help Center"
+[3]: https://help.openai.com/en/articles/8555545-file-uploads-faq "File Uploads FAQ | OpenAI Help Center"

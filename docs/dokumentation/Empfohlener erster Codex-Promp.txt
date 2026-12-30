@@ -1,0 +1,95 @@
+## 13. Empfohlener erster Codex-Prompt
+
+```text
+Wir bauen einen Prototyp namens AI Tail Air Director.
+
+Hardware:
+OBSBOT Tail Air. Die Kamera soll nicht über ONVIF gesteuert werden, sondern über VISCA over IP. Video und Steuerung sind getrennte Pfade: Video kommt später über OBS/RTSP/NDI/UVC, Steuerung läuft über VISCA over IP.
+
+Ziel des ersten Milestones:
+Ein Python/FastAPI-Backend, das PTZ-Befehle abstrahiert, zunächst mit Mock Controller läuft und danach einen OBSBOT Tail Air VISCA-over-IP Controller unterstützt.
+
+Bitte erstelle:
+
+app/
+  main.py
+  config.py
+  safety.py
+  ptz/
+    base.py
+    mock.py
+    obsbot_tail_air_visca.py
+    visca_packet.py
+    command_map.py
+  tests/
+
+Anforderungen:
+
+1. PTZController Interface:
+   - move(pan: float, tilt: float, zoom: float, duration_ms: int)
+   - stop()
+   - goto_preset(name: str)
+   - get_status()
+
+2. Safety Layer:
+   - pan, tilt, zoom clampen
+   - duration_ms begrenzen
+   - bei jeder Bewegung automatisch stop() nach duration_ms auslösen
+   - alle Kommandos loggen
+
+3. MockPTZController:
+   - keine echte Kamera nötig
+   - speichert letzten Zustand
+   - validiert Presets
+   - Unit Tests
+
+4. ObsbotTailAirViscaController:
+   - host, port, transport, packet_format aus .env
+   - Default transport: udp
+   - Default port: konfigurierbar
+   - unterstützt raw und encapsulated VISCA packet format
+   - send_raw(payload: bytes)
+   - send_command(name: str, params: dict)
+
+5. command_map.py:
+   - enthält zunächst Platzhalter für:
+     - pan_left
+     - pan_right
+     - tilt_up
+     - tilt_down
+     - zoom_in
+     - zoom_out
+     - stop
+     - preset_1
+     - preset_2
+     - preset_3
+   - echte Hex-Kommandos sollen aus der offiziellen OBSBOT Tail Air VISCA-over-IP-Tabelle ergänzt werden.
+
+6. REST API:
+   POST /ptz/move
+   POST /ptz/stop
+   POST /ptz/preset/{name}
+   GET /ptz/status
+   POST /command
+
+7. /command soll simple Texte mappen:
+   - "stop"
+   - "home"
+   - "left"
+   - "right"
+   - "up"
+   - "down"
+   - "zoom in"
+   - "zoom out"
+
+8. Tests:
+   - Safety Clamp
+   - Mock Controller
+   - Packet Builder raw
+   - Packet Builder encapsulated
+   - REST /ptz/stop
+   - REST /ptz/move
+
+Noch keine OpenAI-Integration im ersten Schritt.
+Baue zuerst eine stabile, testbare PTZ-Basis.
+```

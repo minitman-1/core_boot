@@ -1,0 +1,39 @@
+{
+  "analyse_metadaten": {
+    "modus": "String (z.B. multimodal_vision)",
+    "objekt_id": "String (Eindeutige Kennung des Objekts)",
+    "zeitstempel": "String (ISO 8601 Format)",
+    "besonderheiten_im_bild": ["Array of Strings (z.B. Messwerkzeuge, Störfaktoren)"]
+  },
+  "klassifizierung": {
+    "hauptgruppe": "String (z.B. Oberbekleidung, Unterwäsche, Schuhe)",
+    "untergruppe": "String (z.B. Jacke, Sakko, Schutzweste)",
+    "terminologie": "String (Einordnung als funktionale 'Kleidung' oder wirtschaftliche 'Bekleidung')",
+    "kategorie_nach_anlass": "String (z.B. Alltagskleidung, Berufs-/Arbeitskleidung, Abendgarderobe)"
+  },
+  "merkmalsextraktion": {
+    "konstruktion": ["Array of Strings (z.B. Oberteil, einteilig, mehrteilig)"],
+    "details": {
+      "verschlussart": "String (z.B. Reißverschluss, Klettverschluss)",
+      "knoepfe": "Boolean (true/false)",
+      "kragen_typ": "String (z.B. Stehkragen, Reverskragen)",
+      "taschen": "String (Art und Position der Taschen)",
+      "aermel": "String (z.B. Langarm, ärmellos)"
+    },
+    "material": "String (Erkanntes Material, z.B. Textil, Leder, Latex)",
+    "muster_oder_farbe": "String"
+  },
+  "kontext_und_passform": {
+    "umwelt": "String (z.B. Jacke auf Puppe, Jacke auf Mensch, Jacke ausgebreitet)",
+    "hintergrund": "String (Beschreibung der Umgebung, z.B. Labor, neutrale Wand)",
+    "fertigungsstatus": "String (z.B. Prototyp, Musterteil, Serienproduktion)",
+    "erhaltungszustand": "String (z.B. Neu, Gebraucht)"
+  },
+  "semantische_ebene": {
+    "funktion": ["Array of Strings (z.B. Schutz vor Witterung, Repräsentation, Schutz vor Gefahren)"],
+    "soziale_bedeutung": "String (z.B. Zeichen der Zugehörigkeit, Kommunikationsmittel)",
+    "qualitaet_score": "Number (0.0 bis 1.0 - Index für die Erfüllung festgelegter Erfordernisse)",
+    "zielgruppe_geschlecht": "String (Optional, falls im Bild ableitbar)",
+    "konfektionsgroesse": "String/Number (Optional, falls Label/Text im Bild erkannt)"
+  }
+}

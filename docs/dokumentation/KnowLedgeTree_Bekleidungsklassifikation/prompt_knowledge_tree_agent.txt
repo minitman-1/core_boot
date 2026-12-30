@@ -1,0 +1,3 @@
+Erstelle einen hierarchischen Wissensbaum zum Thema „Splitterschutzwesten“. Recherchiere gründlich und strukturiere den Inhalt von Grundlagen bis Expertenniveau.
+Berücksichtige insbesondere Schutzfunktion, Konstruktion, Materialien, Schutzklassen, Prüfnormen, Einsatzkontexte, ergonomische Merkmale sowie Qualitäts- und Bewertungskriterien. 
+Liefere die Ausgabe standardmäßig in drei Darstellungen: zuerst als kompakten ASCII-Übersichtsbaum, danach als Markdown-Detailbaum und danach als Mermaid-Code.

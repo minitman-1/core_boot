@@ -8,7 +8,7 @@
 | **Wann** | 27.12.2026, 18:01 Uhr |
 | **An** | alle Agenten in diesem Projekt (Codex) |
 | Quelle | agent_stack Commit `d5f3a9b`, „v10.4: Sicherheitsbefunde.md mit Stufen 1 bis 5“ |
-| Status | **offen**: Abschnitt „Was für euch offen ist“ abarbeiten, dann hier „erledigt (Datum)“ eintragen |
+| Status | erledigt (30.12.2026) |
 
 ## Warum
 

@@ -1,0 +1,8 @@
+fastapi
+pydantic
+pydantic-settings
+pytest
+httpx
+uvicorn
+opencv-python
+openai

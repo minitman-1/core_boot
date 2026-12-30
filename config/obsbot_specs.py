@@ -30,6 +30,36 @@ VISCA_MATRIX: Dict[str, Dict[str, any]] = {
         "requires_ai_disabled": True,
         "description": "Kamera nach links drehen"
     },
+    "TILT_UP": {
+        "hex": "81 01 06 01 10 10 03 01 FF",
+        "requires_ai_disabled": True,
+        "description": "Kamera nach oben neigen"
+    },
+    "TILT_DOWN": {
+        "hex": "81 01 06 01 10 10 03 02 FF",
+        "requires_ai_disabled": True,
+        "description": "Kamera nach unten neigen"
+    },
+    "PAN_LEFT_TILT_UP": {
+        "hex": "81 01 06 01 10 10 01 01 FF",
+        "requires_ai_disabled": True,
+        "description": "Kamera nach links oben bewegen"
+    },
+    "PAN_LEFT_TILT_DOWN": {
+        "hex": "81 01 06 01 10 10 01 02 FF",
+        "requires_ai_disabled": True,
+        "description": "Kamera nach links unten bewegen"
+    },
+    "PAN_RIGHT_TILT_UP": {
+        "hex": "81 01 06 01 10 10 02 01 FF",
+        "requires_ai_disabled": True,
+        "description": "Kamera nach rechts oben bewegen"
+    },
+    "PAN_RIGHT_TILT_DOWN": {
+        "hex": "81 01 06 01 10 10 02 02 FF",
+        "requires_ai_disabled": True,
+        "description": "Kamera nach rechts unten bewegen"
+    },
     "PTZ_STOP": {
         "hex": "81 01 06 01 00 00 03 03 FF",
         "requires_ai_disabled": False,

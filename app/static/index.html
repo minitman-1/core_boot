@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Tail Air Director</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>AI Tail Air Director</h1>
+          <p id="serviceLine">Checking service...</p>
+          <div id="modeBanner" class="mode-banner safe">Checking mode</div>
+        </div>
+        <div class="status-grid" aria-label="Runtime status">
+          <div>
+            <span>Backend</span>
+            <strong id="backend">-</strong>
+          </div>
+          <div>
+            <span>Dry run</span>
+            <strong id="dryRun">-</strong>
+          </div>
+          <div>
+            <span>Frame</span>
+            <strong id="frameState">-</strong>
+          </div>
+          <div>
+            <span>Preset REST</span>
+            <strong id="restState">-</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="workbench">
+        <section class="panel controls" aria-label="PTZ controls">
+          <div class="panel-head">
+            <h2>PTZ</h2>
+            <button class="danger" id="stopBtn" type="button">Stop</button>
+          </div>
+          <div class="manual-params">
+            <label>
+              Winkel
+              <input id="manualAngle" type="number" min="0.1" step="0.1" value="5" />
+              <span id="angleMax">max -</span>
+            </label>
+            <label>
+              Geschwindigkeit
+              <input id="manualSpeed" type="number" min="0.01" step="0.01" value="0.05" />
+              <span id="speedMax">max -</span>
+            </label>
+          </div>
+          <div class="pad">
+            <button type="button" data-manual-direction="up" title="Tilt up">Up</button>
+            <button type="button" data-manual-direction="left" title="Pan left">Left</button>
+            <button type="button" data-manual-direction="right" title="Pan right">Right</button>
+            <button type="button" data-manual-direction="down" title="Tilt down">Down</button>
+          </div>
+          <div class="row">
+            <button type="button" data-manual-direction="zoom_in">Zoom in</button>
+            <button type="button" data-manual-direction="zoom_out">Zoom out</button>
+            <button type="button" data-command="home">Home</button>
+            <button type="button" id="ptzReset">Nullstellung</button>
+          </div>
+        </section>
+
+        <section class="panel director" aria-label="Director command">
+          <div class="panel-head">
+            <h2>Director</h2>
+            <span id="directorMode">rules + vision</span>
+          </div>
+          <form id="directorForm">
+            <input id="directorInput" name="command" value="Was siehst du?" />
+            <button type="submit">Send</button>
+          </form>
+          <div class="follow-controls">
+            <div>
+              <span id="followState">follow inactive</span>
+              <div class="follow-limits">
+                <label>
+                  Seconds
+                  <input id="followDuration" type="number" min="1" max="3600" value="30" />
+                </label>
+                <label>
+                  Max corrections
+                  <input id="followCorrections" type="number" min="0" max="1000" value="0" />
+                </label>
+              </div>
+            </div>
+            <div class="row compact">
+              <button id="followStart" type="button">Start follow</button>
+              <button id="followStop" class="danger" type="button">Stop follow</button>
+            </div>
+          </div>
+          <pre id="directorResult">{}</pre>
+          <div id="proposalActions" class="proposal-actions" hidden>
+            <div>
+              <strong>Pending camera move</strong>
+              <span id="proposalSummary"></span>
+            </div>
+            <div class="row compact">
+              <button id="confirmProposal" class="confirm" type="button">Execute</button>
+              <button id="cancelProposal" type="button">Discard</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel frame" aria-label="Frame source">
+          <div class="panel-head">
+            <h2>Frame</h2>
+            <div class="row compact">
+              <button type="button" id="frameStart">Start</button>
+              <button type="button" id="frameStop">Stop</button>
+              <button type="button" id="snapshot">Snapshot</button>
+            </div>
+          </div>
+          <div class="viewport">
+            <img id="snapshotImage" alt="Latest RTSP snapshot" />
+            <div id="deadZone" class="dead-zone" hidden>
+              <span>dead zone</span>
+            </div>
+            <div id="targetBox" class="target-box" hidden>
+              <span id="targetLabel"></span>
+            </div>
+            <span id="snapshotHint">No snapshot loaded</span>
+          </div>
+        </section>
+
+        <section class="panel presets" aria-label="Presets">
+          <div class="panel-head">
+            <h2>Presets</h2>
+            <button type="button" id="loadPresets">Load</button>
+          </div>
+          <form id="presetForm" class="preset-form">
+            <input id="presetId" name="presetId" type="number" min="0" max="254" value="0" />
+            <input id="presetName" name="presetName" value="Home" />
+            <button type="submit">Save</button>
+          </form>
+          <div id="presetList" class="preset-list">
+            <span>No presets loaded</span>
+          </div>
+        </section>
+
+        <section class="panel log-panel" aria-label="Activity log">
+          <div class="panel-head">
+            <h2>Log</h2>
+            <button type="button" id="refresh">Refresh</button>
+          </div>
+          <pre id="log"></pre>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
